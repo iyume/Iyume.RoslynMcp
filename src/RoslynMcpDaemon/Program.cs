@@ -53,7 +53,7 @@ internal static class DaemonBootstrap
         builder.Services
             .AddMcpServer(o =>
             {
-                o.ServerInfo = new() { Name = "roslyn-mcp-daemon", Version = "0.1.0" };
+                o.ServerInfo = new() { Name = "roslyn-mcp-daemon", Version = "0.1.1" };
             })
             .WithHttpTransport()
             .WithTools<RoslynSemanticTools>();
@@ -87,7 +87,7 @@ internal static class DaemonBootstrap
         builder.Services
             .AddMcpServer(o =>
             {
-                o.ServerInfo = new() { Name = "roslyn-mcp-daemon", Version = "0.1.0" };
+                o.ServerInfo = new() { Name = "roslyn-mcp-daemon", Version = "0.1.1" };
             })
             .WithStdioServerTransport()
             .WithTools<RoslynSemanticTools>();

@@ -13,7 +13,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>roslyn-mcp-daemon</ToolCommandName>
     <PackageId>roslyn-mcp-daemon</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>iyume</Authors>
     <Description>Project-level persistent Roslyn semantic daemon and MCP server for AI coding agents.</Description>
     <PackageTags>roslyn;mcp;csharp;dotnet;ai;coding-agent;semantic-search</PackageTags>
