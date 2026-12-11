@@ -1,11 +1,15 @@
-# roslyn-mcp-daemon
+# roslyn-mcpd
 
-A **project-level persistent Roslyn semantic daemon & MCP server** built for AI coding agents working on medium-to-large C# / .NET repositories.
+[![NuGet](https://img.shields.io/nuget/v/roslyn-mcpd.svg)](https://www.nuget.org/packages/roslyn-mcpd)
+[![CI](https://github.com/iyume/roslyn-mcp-daemon/actions/workflows/ci.yml/badge.svg)](https://github.com/iyume/roslyn-mcp-daemon/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Why another C# semantic tool?**
-> Text search (`grep` / `ripgrep`) cannot see inside NuGet packages, resolve C# extension methods, or tell an agent which `using` directive is missing. Meanwhile, session-scoped LSP servers pay a 15–70s cold-start penalty on every new chat session or subagent in large monorepos.
+A lightweight, **project-level persistent Roslyn semantic daemon & MCP server** built for AI coding agents working on medium-to-large C# / .NET repositories.
+
+> **Why `roslyn-mcpd`?**
+> Text search (`grep` / `ripgrep`) cannot see inside NuGet packages, resolve C# extension methods, or tell an agent which `using` directive is missing. Meanwhile, solution-wide or session-scoped LSP/Roslyn servers pay a 15–70s cold-start penalty on every new chat session or subagent in large monorepos.
 >
-> `roslyn-mcp-daemon` runs **once** as a lightweight background daemon, loads `.csproj` workspaces **lazily on demand**, keeps compilations warm across all agent sessions, and exposes AI-native Roslyn queries over **Streamable HTTP MCP** (or Stdio).
+> `roslyn-mcpd` runs **once** as a lightweight background daemon, loads `.csproj` workspaces **lazily on demand**, keeps compilations warm across all agent sessions, and exposes focused AI-native Roslyn queries over **Streamable HTTP MCP** (or Stdio).
 
 ---
 
@@ -17,6 +21,23 @@ A **project-level persistent Roslyn semantic daemon & MCP server** built for AI 
 - **C# Extension Method Discovery** — Dedicated `find_extension_methods` tool using Roslyn's `MightContainExtensionMethods` + `ReduceExtensionMethod`, grouped by required `using` namespace.
 - **Incremental File Sync** — Watches `.cs` edits via `FileSystemWatcher` and applies in-memory `Document.WithText(...)` updates without triggering `dotnet restore` or full reloads.
 - **Dual Transport** — Streamable HTTP (`/mcp`, recommended for shared daemon mode) and Stdio (`--transport stdio`).
+
+---
+
+## Why Not ...?
+
+There are several great tools in the C# / .NET ecosystem. `roslyn-mcpd` is intentionally focused on a specific sweet spot: **low-overhead, `.csproj`-granular semantic lookups and NuGet visibility in medium-to-large repositories**.
+
+| Alternative | Strengths | Where `roslyn-mcpd` Differs |
+|---|---|---|
+| **`grep` / `ripgrep` + `dotnet build`** | Zero setup, instant text search, authoritative full build | Text search cannot see inside compiled NuGet / private `.dll` packages or resolve C# extension methods; running `dotnet build` just to catch a missing `using` (`CS0246`) or typo (`CS1061`) is slow. |
+| **LSP Servers (`roslyn-language-server`, `csharp-ls`) & LSP-to-MCP Bridges (`cclsp`, `serena`)** | Mature IDE navigation (hover, go-to-definition, rename) | LSP is cursor-centric (`file:line:col`) rather than question-centric (*"which `using` for `X`?"*, *"what extension methods exist on `T`?"*). Session-scoped LSPs pay a 15–70s cold start per session/subagent; full-`.sln` loading can trigger implicit `dotnet restore`; standard `workspace/symbol` typically skips unimported NuGet metadata. |
+| **Full-Featured Solution-Level Roslyn MCPs (e.g., [Roslynk](https://github.com/mrpmorris/Roslynk))** | Rich IDE-grade read/write suite (25+ tools: refactoring, rename, code fixes, call graphs, dead-code detection, Razor support, OTLP) | Solution-first (`open_solution`) loading is heavier on 200+ project monorepos and exposes a larger tool surface. `roslyn-mcpd` stays lightweight (7 read-only/diagnostic tools, .NET 10 SDK), loads only the edited `.csproj` lazily on demand, and puts NuGet metadata search, `resolve_using`, and `find_extension_methods` first. |
+| **Pure `System.Reflection.Metadata` / DLL Scanners** | Sub-second cold start, minimal RAM, no MSBuild dependency | Cannot run Roslyn semantic diagnostics (`CS0246`, `CS1061`), cannot inspect unsaved/source-only symbols, and cannot accurately resolve generic C# extension methods. |
+
+**Rule of thumb:**
+- Pick **[Roslynk](https://github.com/mrpmorris/Roslynk)** (or a full LSP) if you want an all-in-one, solution-wide read/write refactoring engine (including Razor) and are on .NET 11 SDK.
+- Pick **`roslyn-mcpd`** if you work in a large `.NET` monorepo or NuGet-heavy codebase and want a minimal, always-warm, `.csproj`-scoped semantic companion with a tiny MCP tool footprint.
 
 ---
 
@@ -41,39 +62,23 @@ A **project-level persistent Roslyn semantic daemon & MCP server** built for AI 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download) (can analyze projects targeting older TFMs such as `net8.0`, `net9.0`, `net461`, etc.)
 - Target projects must already be restored (`dotnet restore`). This daemon intentionally avoids running implicit NuGet restores.
 
-### 1. Install as a `.NET` Global Tool (Recommended)
-
-Once published to NuGet.org:
+### 1. Install & Run (`.NET` Global Tool)
 
 ```bash
-dotnet tool install -g roslyn-mcp-daemon
-roslyn-mcp-daemon --port 5188
+dotnet tool install -g roslyn-mcpd
+roslyn-mcpd --port 5188
 ```
 
 Or run directly without installing (.NET 10+):
 
 ```bash
-dotnet dnx roslyn-mcp-daemon --yes -- --port 5188
-```
-
-### 2. Build & Run from Source
-
-```bash
-dotnet build -c Release src/RoslynMcpDaemon/RoslynMcpDaemon.csproj
-dotnet run -c Release --project src/RoslynMcpDaemon -- --transport http --port 5188
-```
-
-To pack and publish your own NuGet tool package:
-
-```bash
-dotnet pack -c Release src/RoslynMcpDaemon/RoslynMcpDaemon.csproj -o ./nupkg
-dotnet nuget push ./nupkg/roslyn-mcp-daemon.*.nupkg --api-key <YOUR_NUGET_API_KEY> --source https://api.nuget.org/v3/index.json
+dotnet dnx roslyn-mcpd --yes -- --port 5188
 ```
 
 Optionally pre-warm one or more frequently edited projects on startup:
 
 ```bash
-dotnet run --project src/RoslynMcpDaemon -- --port 5188 \
+roslyn-mcpd --port 5188 \
   --preload /path/to/MyApp.Api.csproj \
   --preload /path/to/MyApp.Domain.csproj
 ```
@@ -84,7 +89,7 @@ Verify health:
 curl http://127.0.0.1:5188/health
 ```
 
-### 3. Connect Your Coding Agent
+### 2. Connect Your Coding Agent
 
 #### OpenCode (`~/.config/opencode/opencode.jsonc`)
 
@@ -105,25 +110,50 @@ curl http://127.0.0.1:5188/health
 
 #### Claude Code / Cursor / Any Stdio MCP Client
 
-If your client prefers Stdio (currently session-scoped; a planned thin stdio-to-daemon proxy mode will auto-start and reuse the shared background HTTP daemon):
+For clients that prefer Stdio (currently session-scoped; a planned thin stdio-to-daemon proxy mode will auto-start and reuse the shared background HTTP daemon):
 
 ```json
 {
   "mcpServers": {
     "roslyn": {
-      "command": "dotnet",
-      "args": [
-        "run",
-        "--project",
-        "/path/to/roslyn-mcp-daemon/src/RoslynMcpDaemon/RoslynMcpDaemon.csproj",
-        "--",
-        "--transport",
-        "stdio"
-      ]
+      "command": "roslyn-mcpd",
+      "args": ["--transport", "stdio"]
     }
   }
 }
 ```
+
+Or via `dnx` without global installation:
+
+```json
+{
+  "mcpServers": {
+    "roslyn": {
+      "command": "dnx",
+      "args": ["roslyn-mcpd", "--yes", "--", "--transport", "stdio"]
+    }
+  }
+}
+```
+
+### 3. Build & Run from Source
+
+```bash
+dotnet build -c Release src/RoslynMcpDaemon/RoslynMcpDaemon.csproj
+dotnet run -c Release --project src/RoslynMcpDaemon -- --transport http --port 5188
+```
+
+---
+
+## Agent Prompt Tip
+
+Add a short rule to your `AGENTS.md` / `CLAUDE.md` so your coding agent reaches for `roslyn-mcpd` instead of guessing namespaces or running full `dotnet build`:
+
+> When working on C# files, prefer the `roslyn` MCP tools over `grep` or full `dotnet build` for semantic lookups:
+> - Use `resolve_using` to find the exact `using` directive for missing types/attributes (`CS0246`).
+> - Use `find_extension_methods` to discover extension methods (including from NuGet packages) on a target type.
+> - Use `search_symbols` / `get_type_members` (with `includeMetadata: true`) to inspect NuGet or referenced assembly APIs.
+> - Use `get_diagnostics` on edited `.cs` files to verify compiler errors quickly.
 
 ---
 
@@ -137,11 +167,13 @@ See **[docs/ARCHITECTURE_AND_TRADEOFFS.md](docs/ARCHITECTURE_AND_TRADEOFFS.md)**
 
 ## Roadmap
 
-- [ ] **Thin Stdio-to-Daemon Proxy (Planned)** — Expose standard stdio to MCP clients while automatically launching and reusing a single shared background HTTP daemon across sessions/subagents, with idle auto-shutdown (similar in process model to `roslyn-language-server --daemon-mode`)
+- [x] Publish as a `.NET` global tool (`dotnet tool install -g roslyn-mcpd`)
+- [ ] **Thin Stdio-to-Daemon Proxy** — Expose standard stdio to MCP clients while automatically launching and reusing a single shared background HTTP daemon across sessions/subagents, with idle auto-shutdown (similar in process model to `roslyn-language-server --daemon-mode`)
+- [ ] Idle project eviction & configurable response size budgets
+- [ ] Ready-to-install Agent Skill (`skills/roslyn-mcpd`)
 - [ ] Solution Filter (`.slnf`) preload support
 - [ ] Optional `System.Reflection.Metadata` fast-path index from `obj/project.assets.json` for sub-second cold lookups before MSBuild finishes
 - [ ] Find references & Go-to-definition across loaded projects
-- [ ] Publish as a `.NET` global tool (`dotnet tool install -g roslyn-mcp-daemon`)
 
 ---
 

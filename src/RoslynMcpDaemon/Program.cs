@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.Build.Locator;
 using ModelContextProtocol.Server;
 using RoslynMcpDaemon.Tools;
@@ -16,6 +17,12 @@ await DaemonBootstrap.RunAsync(args);
 /// </summary>
 internal static class DaemonBootstrap
 {
+    private static readonly string ServerVersion =
+        typeof(DaemonBootstrap).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+            .Split('+')[0]
+        ?? "0.1.2";
+
     public static async Task RunAsync(string[] args)
     {
         var options = ParseOptions(args);
@@ -53,7 +60,7 @@ internal static class DaemonBootstrap
         builder.Services
             .AddMcpServer(o =>
             {
-                o.ServerInfo = new() { Name = "roslyn-mcp-daemon", Version = "0.1.1" };
+                o.ServerInfo = new() { Name = "roslyn-mcpd", Version = ServerVersion };
             })
             .WithHttpTransport()
             .WithTools<RoslynSemanticTools>();
@@ -87,7 +94,7 @@ internal static class DaemonBootstrap
         builder.Services
             .AddMcpServer(o =>
             {
-                o.ServerInfo = new() { Name = "roslyn-mcp-daemon", Version = "0.1.1" };
+                o.ServerInfo = new() { Name = "roslyn-mcpd", Version = ServerVersion };
             })
             .WithStdioServerTransport()
             .WithTools<RoslynSemanticTools>();
@@ -158,10 +165,10 @@ internal static class DaemonBootstrap
     private static void PrintUsage()
     {
         Console.WriteLine("""
-            roslyn-mcp-daemon - Project-level persistent Roslyn semantic daemon (MCP)
+            roslyn-mcpd - Project-level persistent Roslyn semantic daemon (MCP)
 
             Usage:
-              roslyn-mcp-daemon [options]
+              roslyn-mcpd [options]
 
             Options:
               --transport <http|stdio>   Transport mode (default: http)

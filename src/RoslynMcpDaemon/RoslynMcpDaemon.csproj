@@ -5,18 +5,18 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>roslyn-mcp-daemon</AssemblyName>
+    <AssemblyName>roslyn-mcpd</AssemblyName>
     <RootNamespace>RoslynMcpDaemon</RootNamespace>
 
     <!-- NuGet Global Tool packaging -->
     <IsPackable>true</IsPackable>
     <PackAsTool>true</PackAsTool>
-    <ToolCommandName>roslyn-mcp-daemon</ToolCommandName>
-    <PackageId>roslyn-mcp-daemon</PackageId>
-    <Version>0.1.1</Version>
+    <ToolCommandName>roslyn-mcpd</ToolCommandName>
+    <PackageId>roslyn-mcpd</PackageId>
+    <Version>0.1.2</Version>
     <Authors>iyume</Authors>
-    <Description>Project-level persistent Roslyn semantic daemon and MCP server for AI coding agents.</Description>
-    <PackageTags>roslyn;mcp;csharp;dotnet;ai;coding-agent;semantic-search</PackageTags>
+    <Description>Lightweight, project-level persistent Roslyn semantic daemon and MCP server for AI coding agents. Lazy .csproj loading, NuGet metadata search, extension method discovery, using resolution, and fast file diagnostics.</Description>
+    <PackageTags>roslyn;mcp;mcp-server;csharp;dotnet;ai;coding-agent;semantic-search;nuget;extension-methods;diagnostics</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/iyume/roslyn-mcp-daemon</PackageProjectUrl>
