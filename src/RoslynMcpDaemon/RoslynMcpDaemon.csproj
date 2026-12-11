@@ -13,7 +13,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>roslyn-mcpd</ToolCommandName>
     <PackageId>roslyn-mcpd</PackageId>
-    <Version>0.1.2</Version>
+    <Version>0.1.3</Version>
     <Authors>iyume</Authors>
     <Description>Lightweight, project-level persistent Roslyn semantic daemon and MCP server for AI coding agents. Lazy .csproj loading, NuGet metadata search, extension method discovery, using resolution, and fast file diagnostics.</Description>
     <PackageTags>roslyn;mcp;mcp-server;csharp;dotnet;ai;coding-agent;semantic-search;nuget;extension-methods;diagnostics</PackageTags>
