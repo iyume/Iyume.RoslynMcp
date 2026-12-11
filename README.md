@@ -1,6 +1,6 @@
 # roslyn-mcpd
 
-[![NuGet](https://img.shields.io/nuget/v/roslyn-mcpd.svg)](https://www.nuget.org/packages/roslyn-mcpd)
+[![NuGet](https://img.shields.io/nuget/v/Iyume.RoslynMcp.svg)](https://www.nuget.org/packages/Iyume.RoslynMcp)
 [![CI](https://github.com/iyume/roslyn-mcp-daemon/actions/workflows/ci.yml/badge.svg)](https://github.com/iyume/roslyn-mcp-daemon/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -65,14 +65,14 @@ There are several great tools in the C# / .NET ecosystem. `roslyn-mcpd` is inten
 ### 1. Install & Run (`.NET` Global Tool)
 
 ```bash
-dotnet tool install -g roslyn-mcpd
+dotnet tool install -g Iyume.RoslynMcp
 roslyn-mcpd --port 5188
 ```
 
 Or run directly without installing (.NET 10+):
 
 ```bash
-dotnet dnx roslyn-mcpd --yes -- --port 5188
+dotnet dnx Iyume.RoslynMcp --yes -- --port 5188
 ```
 
 Optionally pre-warm one or more frequently edited projects on startup:
@@ -130,7 +130,7 @@ Or via `dnx` without global installation:
   "mcpServers": {
     "roslyn": {
       "command": "dnx",
-      "args": ["roslyn-mcpd", "--yes", "--", "--transport", "stdio"]
+      "args": ["Iyume.RoslynMcp", "--yes", "--", "--transport", "stdio"]
     }
   }
 }
@@ -167,7 +167,7 @@ See **[docs/ARCHITECTURE_AND_TRADEOFFS.md](docs/ARCHITECTURE_AND_TRADEOFFS.md)**
 
 ## Roadmap
 
-- [x] Publish as a `.NET` global tool (`dotnet tool install -g roslyn-mcpd`)
+- [x] Publish as a `.NET` global tool (`dotnet tool install -g Iyume.RoslynMcp`)
 - [ ] **Thin Stdio-to-Daemon Proxy** — Expose standard stdio to MCP clients while automatically launching and reusing a single shared background HTTP daemon across sessions/subagents, with idle auto-shutdown (similar in process model to `roslyn-language-server --daemon-mode`)
 - [ ] Idle project eviction & configurable response size budgets
 - [ ] Ready-to-install Agent Skill (`skills/roslyn-mcpd`)
