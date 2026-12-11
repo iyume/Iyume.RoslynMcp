@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.MSBuild;
 using Microsoft.CodeAnalysis.Text;
 
-namespace RoslynMcpDaemon.Workspace;
+namespace Iyume.RoslynMcp.Workspace;
 
 public sealed record WorkspaceOptions(bool LoadMetadataForReferencedProjects = false);
 

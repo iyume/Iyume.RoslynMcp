@@ -19,12 +19,12 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Test
-        run: dotnet test RoslynMcpDaemon.slnx -c Release
+        run: dotnet test Iyume.RoslynMcp.slnx -c Release
 
       - name: Pack
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          dotnet pack src/RoslynMcpDaemon/RoslynMcpDaemon.csproj -c Release -p:Version="$VERSION" -o ./artifacts
+          dotnet pack src/Iyume.RoslynMcp/Iyume.RoslynMcp.csproj -c Release -p:Version="$VERSION" -o ./artifacts
 
       - name: NuGet login (OIDC → temp API key)
         uses: NuGet/login@v1

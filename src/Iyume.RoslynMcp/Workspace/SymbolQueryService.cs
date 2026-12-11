@@ -2,7 +2,7 @@ using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace RoslynMcpDaemon.Workspace;
+namespace Iyume.RoslynMcp.Workspace;
 
 /// <summary>
 /// High-level semantic queries over a cached Roslyn <see cref="Compilation"/> and <see cref="SymbolIndex"/>,

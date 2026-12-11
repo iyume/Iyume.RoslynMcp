@@ -5,8 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>roslyn-mcpd</AssemblyName>
-    <RootNamespace>RoslynMcpDaemon</RootNamespace>
+    <AssemblyName>Iyume.RoslynMcp</AssemblyName>
+    <RootNamespace>Iyume.RoslynMcp</RootNamespace>
 
     <!-- NuGet Global Tool packaging -->
     <IsPackable>true</IsPackable>
@@ -19,8 +19,8 @@
     <PackageTags>roslyn;mcp;mcp-server;csharp;dotnet;ai;coding-agent;semantic-search;nuget;extension-methods;diagnostics</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/iyume/roslyn-mcp-daemon</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/iyume/roslyn-mcp-daemon.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/iyume/Iyume.RoslynMcp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/iyume/Iyume.RoslynMcp.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 

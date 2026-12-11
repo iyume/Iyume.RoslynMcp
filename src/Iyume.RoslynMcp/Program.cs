@@ -1,8 +1,8 @@
 using System.Reflection;
 using Microsoft.Build.Locator;
 using ModelContextProtocol.Server;
-using RoslynMcpDaemon.Tools;
-using RoslynMcpDaemon.Workspace;
+using Iyume.RoslynMcp.Tools;
+using Iyume.RoslynMcp.Workspace;
 
 // MSBuildLocator MUST run before any method referencing Microsoft.CodeAnalysis is JIT-compiled.
 if (!MSBuildLocator.IsRegistered)
@@ -21,7 +21,7 @@ internal static class DaemonBootstrap
         typeof(DaemonBootstrap).Assembly
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
             .Split('+')[0]
-        ?? "0.1.2";
+        ?? "0.1.0";
 
     public static async Task RunAsync(string[] args)
     {
@@ -60,7 +60,7 @@ internal static class DaemonBootstrap
         builder.Services
             .AddMcpServer(o =>
             {
-                o.ServerInfo = new() { Name = "roslyn-mcpd", Version = ServerVersion };
+                o.ServerInfo = new() { Name = "Iyume.RoslynMcp", Version = ServerVersion };
             })
             .WithHttpTransport()
             .WithTools<RoslynSemanticTools>();
@@ -77,7 +77,7 @@ internal static class DaemonBootstrap
 
         PreloadProjectsInBackground(app.Services, options.PreloadProjects, app.Lifetime.ApplicationStopping);
 
-        app.Logger.LogInformation("Roslyn MCP Daemon listening on http://{Host}:{Port}/mcp", options.Host, options.Port);
+        app.Logger.LogInformation("Iyume.RoslynMcp listening on http://{Host}:{Port}/mcp", options.Host, options.Port);
         await app.RunAsync();
     }
 
@@ -94,7 +94,7 @@ internal static class DaemonBootstrap
         builder.Services
             .AddMcpServer(o =>
             {
-                o.ServerInfo = new() { Name = "roslyn-mcpd", Version = ServerVersion };
+                o.ServerInfo = new() { Name = "Iyume.RoslynMcp", Version = ServerVersion };
             })
             .WithStdioServerTransport()
             .WithTools<RoslynSemanticTools>();

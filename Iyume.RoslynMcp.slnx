@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Iyume.RoslynMcp/Iyume.RoslynMcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Iyume.RoslynMcp.Tests/Iyume.RoslynMcp.Tests.csproj" />
+  </Folder>
+</Solution>

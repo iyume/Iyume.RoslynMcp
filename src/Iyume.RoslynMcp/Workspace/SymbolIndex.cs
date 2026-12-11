@@ -1,6 +1,6 @@
 using Microsoft.CodeAnalysis;
 
-namespace RoslynMcpDaemon.Workspace;
+namespace Iyume.RoslynMcp.Workspace;
 
 /// <summary>
 /// Precomputed in-memory symbol index tied to a single Roslyn <see cref="Compilation"/> snapshot.

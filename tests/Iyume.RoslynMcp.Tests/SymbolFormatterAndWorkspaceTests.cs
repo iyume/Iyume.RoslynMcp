@@ -1,9 +1,9 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using RoslynMcpDaemon.Workspace;
+using Iyume.RoslynMcp.Workspace;
 using Xunit;
 
-namespace RoslynMcpDaemon.Tests;
+namespace Iyume.RoslynMcp.Tests;
 
 public sealed class SymbolFormatterAndWorkspaceTests
 {

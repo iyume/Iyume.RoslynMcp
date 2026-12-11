@@ -1,6 +1,6 @@
 # Architecture & Tooling Trade-offs
 
-This document captures the problem analysis, empirical benchmarks on a **220-project enterprise .NET monorepo**, and architectural decisions behind `roslyn-mcp-daemon`.
+This document captures the problem analysis, empirical benchmarks on a **220-project enterprise .NET monorepo**, and architectural decisions behind `Iyume.RoslynMcp`.
 
 ---
 
@@ -23,7 +23,7 @@ All measurements were taken on the same Windows workstation (.NET 10 SDK) target
 | **`csharp-ls` 0.28.0** | 1 Web `.csproj` + transitive refs | **~63.4s** (58.5s load + 4.95s first hover) | `4ms` | Partial (ctor signature only; no XML docs in hover) | Latest `0.29.0` requires .NET 11 SDK; `workspace/symbol` took `827ms` |
 | **Microsoft `roslyn-language-server`** (`dotnet dnx --stdio --autoLoadProjects`) | 1 Web `.csproj` | **11.5s – 13.6s** | `5ms` | **Full** (namespace + overload count + XML docs) | `workspace/symbol` took `138ms`; ~5x faster cold start than `csharp-ls` |
 | **Microsoft `roslyn-language-server`** | Full `.sln` (220 `.csproj`) | **56.8s** (first hover) / **70.3s** (all 220 loaded) | `~5ms` (once idle) | **Full** | Auto-triggered `Restoring solution` on unrestored legacy projects; `workspace/symbol` took `13.8s` |
-| **`roslyn-mcp-daemon`** (this project) | Lazy per-`.csproj` (shared daemon) | **One-time per edited `.csproj`** | **~5ms** | **Full + direct NuGet symbol/extension search** | Never loads unused projects; never triggers implicit `dotnet restore` |
+| **`Iyume.RoslynMcp`** (this project) | Lazy per-`.csproj` (shared daemon) | **One-time per edited `.csproj`** | **~5ms** | **Full + direct NuGet symbol/extension search** | Never loads unused projects; never triggers implicit `dotnet restore` |
 
 ---
 
@@ -47,7 +47,7 @@ Many agent harnesses (e.g., Claude Code plugins, Copilot CLI plugins) attach LSP
 
 We considered wrapping `roslyn-language-server` or `csharp-ls` behind an LSP-to-MCP bridge (e.g., `cclsp`, `serena`).
 
-| Dimension | LSP-to-MCP Bridge | Native Roslyn MCP (`roslyn-mcp-daemon`) |
+| Dimension | LSP-to-MCP Bridge | Native Roslyn MCP (`Iyume.RoslynMcp`) |
 |---|---|---|
 | **Primary Mental Model** | Cursor-centric (`file`, `line`, `column`) | **Question-centric** (*"What namespace has `Foo`?"*, *"What extension methods work on `T`?"*) |
 | **Unimported NuGet Symbols** | Weak — standard `workspace/symbol` usually skips external metadata DLLs | **First-class** — enumerates `ReferencedAssemblySymbols` with XML docs |
@@ -81,7 +81,7 @@ We considered wrapping `roslyn-language-server` or `csharp-ls` behind an LSP-to-
 
 ## 4. Known Limitations & Mitigations
 
-| Limitation | Mitigation in `roslyn-mcp-daemon` |
+| Limitation | Mitigation in `Iyume.RoslynMcp` |
 |---|---|
 | Target project must already be restored | Documented prerequisite; intentionally avoids implicit `dotnet restore` to stay safe with private corporate NuGet feeds |
 | Multi-targeted projects (e.g., `net461;net8.0`) | MSBuild evaluates the project's default TFM; explicit TFM selection can be added as a future parameter |

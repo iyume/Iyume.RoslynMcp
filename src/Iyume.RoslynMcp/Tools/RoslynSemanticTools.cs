@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Text;
 using ModelContextProtocol.Server;
-using RoslynMcpDaemon.Workspace;
+using Iyume.RoslynMcp.Workspace;
 
-namespace RoslynMcpDaemon.Tools;
+namespace Iyume.RoslynMcp.Tools;
 
 /// <summary>
 /// MCP tool surface exposing Roslyn semantic intelligence backed by the persistent project daemon.
@@ -78,7 +78,7 @@ public sealed class RoslynSemanticTools
         var statuses = _workspaceManager.GetStatus();
         var memoryMb = System.Diagnostics.Process.GetCurrentProcess().WorkingSet64 / (1024.0 * 1024.0);
         var sb = new StringBuilder();
-        sb.AppendLine($"Roslyn MCP Daemon | Process Memory: {memoryMb:F1} MB | Loaded Projects: {statuses.Count}");
+        sb.AppendLine($"Iyume.RoslynMcp | Process Memory: {memoryMb:F1} MB | Loaded Projects: {statuses.Count}");
 
         foreach (var s in statuses)
         {

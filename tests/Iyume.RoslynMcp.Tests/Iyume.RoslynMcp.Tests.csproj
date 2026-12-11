@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\RoslynMcpDaemon\RoslynMcpDaemon.csproj" />
+    <ProjectReference Include="..\..\src\Iyume.RoslynMcp\Iyume.RoslynMcp.csproj" />
   </ItemGroup>
 
 </Project>

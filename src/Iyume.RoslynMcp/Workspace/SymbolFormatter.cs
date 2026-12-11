@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 
-namespace RoslynMcpDaemon.Workspace;
+namespace Iyume.RoslynMcp.Workspace;
 
 /// <summary>
 /// Formats Roslyn symbols into concise, token-efficient text suitable for AI coding agents.
