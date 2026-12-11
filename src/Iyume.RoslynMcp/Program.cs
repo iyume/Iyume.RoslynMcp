@@ -21,7 +21,7 @@ internal static class DaemonBootstrap
         typeof(DaemonBootstrap).Assembly
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
             .Split('+')[0]
-        ?? "0.1.0";
+        ?? "0.1.1";
 
     public static async Task RunAsync(string[] args)
     {
